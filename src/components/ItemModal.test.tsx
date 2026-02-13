@@ -2,12 +2,22 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { ItemModal } from './ItemModal';
 import { vi, describe, it, expect, beforeEach } from 'vitest';
 
-// Mock useTags hook
+// Mock hooks
 vi.mock('../hooks/useTags', () => ({
   useTags: vi.fn(() => ({
     tags: [
       { id: 'tag1', label: 'Urgent', color: '#ff0000' },
       { id: 'tag2', label: 'Low Stock', color: '#ffff00' },
+    ],
+    loading: false,
+  })),
+}));
+
+vi.mock('../hooks/useUnits', () => ({
+  useUnits: vi.fn(() => ({
+    units: [
+      { id: 'pcs', label: 'Pieces', system: 'metric', dimension: 'count', magnitude: 1 },
+      { id: 'kg', label: 'Kilograms', system: 'metric', dimension: 'mass', magnitude: 1000 },
     ],
     loading: false,
   })),
