@@ -2,6 +2,7 @@ import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, Input
 import { useState, useEffect } from "react";
 import type { InventoryItem } from "../types";
 import { useTags } from "../hooks/useTags";
+import { useUnits } from "../hooks/useUnits";
 
 interface ItemModalProps {
     isOpen: boolean;
@@ -21,21 +22,9 @@ const CATEGORIES = [
     { key: "Household", label: "Household" }
 ];
 
-const UNITS = [
-    { key: "pcs", label: "Pieces" },
-    { key: "kg", label: "Kilograms" },
-    { key: "g", label: "Grams" },
-    { key: "L", label: "Liters" },
-    { key: "ml", label: "Milliliters" },
-    { key: "oz", label: "Ounces" },
-    { key: "lb", label: "Pounds" },
-    { key: "gal", label: "Gallons" },
-    { key: "box", label: "Box" },
-    { key: "can", label: "Can" }
-];
-
 export function ItemModal({ isOpen, onOpenChange, onSave, item }: ItemModalProps) {
     const { tags: availableTags } = useTags();
+    const { units } = useUnits();
     const [name, setName] = useState("");
     const [quantity, setQuantity] = useState("1");
     const [category, setCategory] = useState<string>("Pantry");
@@ -114,8 +103,8 @@ export function ItemModal({ isOpen, onOpenChange, onSave, item }: ItemModalProps
                                     onChange={(e) => setUnit(e.target.value)}
                                     className="w-32"
                                 >
-                                    {UNITS.map((u) => (
-                                        <SelectItem key={u.key}>{u.label}</SelectItem>
+                                    {units.map((u) => (
+                                        <SelectItem key={u.id}>{u.label}</SelectItem>
                                     ))}
                                 </Select>
                             </div>

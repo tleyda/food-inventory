@@ -13,3 +13,11 @@ export interface ItemTags {
     label: string;
     color: string;
 }
+
+export interface Unit {
+    id: string;
+    label: string;
+    system: string;
+    dimension: string;
+    magnitude: number;
+}
